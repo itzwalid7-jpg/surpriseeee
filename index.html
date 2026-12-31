@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift for Leya 🌷</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #fff1f3, #fce4ec, #fff8f0);
+  font-family: Georgia, serif;
+  color: #684b55;
+}
+
+.book {
+  width: 100%;
+  max-width: 440px;
+  min-height: 510px;
+  padding: 35px 28px;
+  background: #fffdfb;
+  border: 1px solid #f3dce2;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px #b77c8b22;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flower { font-size: 38px; }
+
+h1 {
+  color: #b66b83;
+  font-size: 28px;
+  margin: 18px 0;
+}
+
+h2 {
+  color: #b66b83;
+  font-size: 23px;
+  margin-top: 35px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 25px 0;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+button {
+  border: none;
+  background: #d994a9;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#counter {
+  color: #b88a98;
+  font-size: 13px;
+  margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+  <div>
+    <div class="flower">🌷</div>
+    <h1 id="heading">A Little Gift for You</h1>
+    <p id="message">
+      Five little things I appreciate about you.
+      <br><br>
+      Hope this makes you smile.
+    </p>
+    <div class="flower">🌸</div>
+  </div>
+
+  <div>
+    <div id="counter">1 / 6</div>
+    <div class="navigation">
+      <button id="previous" onclick="changePage(-1)" disabled>Previous</button>
+      <button id="next" onclick="changePage(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const pages = [
+  {
+    heading: "A Little Gift for You 🌷",
+    message: "Five little things I appreciate about you.<br><br>Hope this makes you smile."
+  },
+  {
+    heading: "Your Personality 🌷",
+    message: "You're a really special person, and I hope you never lose that. There's something about the way you are that makes you different from everyone else. Never change that part of yourself."
+  },
+  {
+    heading: "Your Intelligence ✨",
+    message: "Ur way smarter than me and better at everything, so I won't say much about that haha."
+  },
+  {
+    heading: "Your Humour 😂",
+    message: "Especially your humour when it comes to your favourite things, like From. The way you talk about it always makes me laugh, and honestly, you make even the most random conversations fun."
+  },
+  {
+    heading: "Your Kindness 🌸",
+    message: "Never underestimate the value of having a good heart. Your kindness is something worth appreciating."
+  },
+  {
+    heading: "Your Uniqueness 🦋",
+    message: "Your little habits, expressions, and the way you see things make you who you are. There's only one you."
+  },
+  {
+    heading: "One Last Thing... ❤️",
+    message: "And since we're in 2027 now, I just wanna say that even though we're not together anymore, what we had, the connection and chemistry we shared, still mean more to me than I could ever explain. It's something I genuinely wouldn't trade for the world.<br><br>I really hope we can always stay on good terms, keep the respect and understanding between us, and continue being part of each other's lives in whatever way feels right. N'b9aw toujours on good terms, not just going into 2027, but beyond that too.<br><br>I wish you nothing but happiness and beautiful things ahead. ❤️<br><br>And this is your gift this year, so call me Santa. 🎅"
+  }
+];
+
+let currentPage = 0;
+
+function showPage() {
+  document.getElementById("heading").innerHTML = pages[currentPage].heading;
+  document.getElementById("message").innerHTML = pages[currentPage].message;
+  document.getElementById("counter").textContent =
+    (currentPage + 1) + " / " + pages.length;
+
+  document.getElementById("previous").disabled = currentPage === 0;
+  document.getElementById("next").disabled = currentPage === pages.length - 1;
+}
+
+function changePage(direction) {
+  currentPage += direction;
+  showPage();
+}
+</script>
+
+</body>
+</html>
